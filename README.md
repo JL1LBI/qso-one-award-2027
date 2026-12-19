@@ -1,2 +1,9 @@
-# qso-one-award-2027
-QSO One Award 2027 — a community award for Beacon, organised by JR7RFF
+# QSO One Award 2027
+
+Beaconルームで交信・受信した局数を一年かけて数えるコミュニティ・アワードの告知サイトです。
+
+- 主催: JR7RFF Shunichi Kumagai
+- 開始: 2027年1月1日
+- 交信賞・受信賞・年間ランキング、節目 100/500/1000/1500/2000局
+- 聴くだけ参加OK、月1回中間発表
+- 非公式の有志プロジェクトです（QSO Oneロゴは開発者の許可を得て使用）
