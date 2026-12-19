@@ -127,6 +127,38 @@ details.rules[open ] summary::after{content:" −"}
 .tabbar a.center .ic{display:inline-grid;place-items:center;width:52px;height:34px;border-radius:999px;background:#1d3468;color:var(--app-blue);position:relative}
 .tabbar a:hover{color:var(--beacon)}
 @media(max-width:560px){section{padding:22px 18px;border-radius:22px}.beacon-word{font-size:1.45rem}.menu-pill{padding:8px 13px}.tabbar a{font-size:.7rem}}
+
+/* ===== title contrast + hero waveform motion (2026-12-19) ===== */
+.hero{background:radial-gradient(ellipse at 50% -10%,#16305f 0%,#0a1a3f 45%,#050b1d 100%)}
+.hero h1{
+  color:#ffffff;
+  background:linear-gradient(92deg,#ffffff 0%,#eaf7ff 32%,#aee6ff 52%,#ffffff 72%,#ffe1a1 100%);
+  background-size:200% 100%;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.85)) drop-shadow(0 0 16px rgba(64,156,255,.45));
+  font-weight:900;
+  animation:titleShine 7s ease-in-out infinite;
+}
+@keyframes titleShine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.hero .tagline{color:#e6efff;text-shadow:0 1px 8px rgba(0,0,0,.8);font-weight:bold}
+.hero .organizer{color:#c3d4f5;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.wavebars{height:46px;align-items:center;margin-top:14px}
+.wavebars span{
+  width:5px;height:18px;border-radius:99px;
+  background:linear-gradient(180deg,#ffffff,#7fd4ff 45%,#7a4dff);
+  box-shadow:0 0 10px rgba(127,212,255,.55);
+  transform-origin:center;
+  animation:wavePulse 1.15s ease-in-out infinite;
+}
+.wavebars span:nth-child(2n){animation-duration:.95s;animation-delay:.12s}
+.wavebars span:nth-child(3n){animation-duration:1.35s;animation-delay:.24s}
+.wavebars span:nth-child(4n){animation-duration:1.05s;animation-delay:.36s}
+.wavebars span:nth-child(5n){animation-duration:1.5s;animation-delay:.08s}
+.wavebars span:nth-child(7n){animation-duration:.85s;animation-delay:.48s}
+.wavebars span:nth-child(odd){animation-delay:.18s}
+@keyframes wavePulse{0%,100%{transform:scaleY(.35);opacity:.65}35%{transform:scaleY(1.9);opacity:1}65%{transform:scaleY(.8);opacity:.85}}
+@media (prefers-reduced-motion:reduce){.hero h1,.wavebars span{animation:none!important}.wavebars span{transform:scaleY(1)}}
 </style>
 </head>
 <body>
