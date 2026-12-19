@@ -143,27 +143,25 @@ details.rules[open ] summary::after{content:" −"}
 @keyframes titleShine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 .hero .tagline{color:#e6efff;text-shadow:0 1px 8px rgba(0,0,0,.8);font-weight:bold}
 .hero .organizer{color:#c3d4f5;text-shadow:0 1px 6px rgba(0,0,0,.8)}
-.hero .wavebars{height:46px;align-items:center;margin-top:14px}
+.hero .wavebars{height:48px;align-items:center;margin-top:14px;overflow:visible}
 .hero .wavebars span{
   display:block;flex:none;
-  width:5px;height:18px;border-radius:99px;
+  width:5px;height:42px;border-radius:99px;
   background:linear-gradient(180deg,#ffffff,#7fd4ff 45%,#7a4dff);
   box-shadow:0 0 10px rgba(127,212,255,.55);
-  animation-name:wavePulse;
-  animation-duration:1.15s;
-  animation-timing-function:ease-in-out;
-  animation-iteration-count:infinite;
-  animation-direction:alternate;
-  animation-play-state:running;
+  transform-origin:center;
+  transform:scaleY(var(--peak,.8));
+  will-change:transform,opacity;
+  animation:wavePulse 1.15s ease-in-out infinite alternate;
 }
-.hero .wavebars span:nth-child(2n){animation-duration:.95s;animation-delay:-.42s}
-.hero .wavebars span:nth-child(3n){animation-duration:1.35s;animation-delay:-.71s}
-.hero .wavebars span:nth-child(4n){animation-duration:1.05s;animation-delay:-.23s}
-.hero .wavebars span:nth-child(5n){animation-duration:1.5s;animation-delay:-.94s}
-.hero .wavebars span:nth-child(7n){animation-duration:.85s;animation-delay:-.57s}
-.hero .wavebars span:nth-child(odd){animation-delay:-.18s}
-@keyframes wavePulse{from{height:7px;opacity:.6}to{height:40px;opacity:1}}
-@media (prefers-reduced-motion:reduce){.hero h1,.wavebars span{animation:none!important}.wavebars span{height:18px}}
+.hero .wavebars span:nth-child(odd){--peak:.62;animation-delay:-.18s}
+.hero .wavebars span:nth-child(2n){--peak:.95;animation-duration:.95s;animation-delay:-.42s}
+.hero .wavebars span:nth-child(3n){--peak:.45;animation-duration:1.35s;animation-delay:-.71s}
+.hero .wavebars span:nth-child(4n){--peak:1;animation-duration:1.05s;animation-delay:-.23s}
+.hero .wavebars span:nth-child(5n){--peak:.55;animation-duration:1.5s;animation-delay:-.94s}
+.hero .wavebars span:nth-child(7n){--peak:.85;animation-duration:.85s;animation-delay:-.57s}
+@keyframes wavePulse{0%{transform:scaleY(.12);opacity:.55}55%{transform:scaleY(var(--peak,.8));opacity:1}100%{transform:scaleY(.3);opacity:.75}}
+@media (prefers-reduced-motion:reduce){.hero h1{animation:none!important}.hero .wavebars span{animation:none!important;transform:scaleY(var(--peak,.8))}}
 </style>
 </head>
 <body>
