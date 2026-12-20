@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QSO One Award 2027 ADIFカウンター PoC</title>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#071426;color:#eef4ff}
+main{max-width:880px;margin:0 auto;padding:28px 18px 48px}
+h1{font-size:28px;margin:0 0 6px}.sub{color:#b9c9e4;line-height:1.7}
+.card{background:#0d213d;border:1px solid #1e3a5f;border-radius:20px;padding:20px;margin-top:18px}
+#drop{border:2px dashed #f5b301;border-radius:16px;padding:34px 16px;text-align:center;cursor:pointer;background:#0a1a30}
+#drop.over{background:#14305a}
+button{background:#f5b301;color:#071426;border:0;border-radius:999px;padding:11px 20px;font-weight:700;cursor:pointer;margin:6px 6px 0 0}
+button.ghost{background:#17365e;color:#eef4ff}
+input,textarea{background:#071426;color:#eef4ff;border:1px solid #2a4a73;border-radius:12px;padding:11px;width:100%;box-sizing:border-box}
+textarea{height:110px;margin-top:12px;font-family:ui-monospace,monospace;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.stat{background:#0a1a30;border-radius:16px;padding:16px}.stat b{font-size:30px;color:#ffd34d;display:block}.stat span{color:#b9c9e4;font-size:13px;line-height:1.5}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}td,th{border-bottom:1px solid #1e3a5f;padding:7px;text-align:left}
+.note{color:#b9c9e4;font-size:13px;line-height:1.8}.warn{color:#ffd34d}
+label{font-size:13px;color:#b9c9e4;display:block;margin:12px 0 6px}
+</style></head><body><main>
+<h1>ADIFカウンター <span style="color:#ffd34d">PoC</span></h1>
+<p class="sub">QSO One Award 2027用。ADIFファイルをこのページに落とすだけ。処理はブラウザの中だけで完結し、どこにもアップロードされません。つまり「アップロードの入口」はサーバーなしでも作れます。</p>
+
+<div class="card">
+<div id="drop">ここに .adi / .adif ファイルをドロップ<br>またはクリックして選択</div>
+<input id="file" type="file" accept=".adi,.adif,.txt" hidden>
+<label>自分のDXCCエンティティ番号（任意・DX部門の海外判定用。日本は339）</label>
+<input id="ownDxcc" value="339" inputmode="numeric">
+<textarea id="paste" placeholder="ADIFテキストを直接貼ってもOK"></textarea>
+<button id="run">貼ったテキストを数える</button>
+<button id="sample" class="ghost">サンプルで試す</button>
+</div>
+
+<div class="card" id="result" hidden>
+<h2 style="margin-top:0">集計結果</h2>
+<div class="grid" id="stats"></div>
+<p class="note" id="detail"></p>
+<button id="copy">申請用サマリーをコピー</button>
+<button id="csv" class="ghost">CSVをダウンロード</button>
+<div style="overflow:auto"><table id="tbl"></table></div>
+</div>
+
+<p class="note">数え方：交信賞＝期間内のユニークなコールサイン数／年間ランキング＝コールサイン×UTC日付のユニーク数（別の日に同じ局は再カウント）／DX部門はADIFにDXCCまたはCOUNTRYが入っている場合のみ判定。入っていないADIFではDXは「判定材料なし」と正直に出します。</p>
+</main>
+<script>
+function parseADIF(text){
+  const records=[]; let cur={}, i=0;
+  const re=/<([A-Za-z0-9_]+)(?::(\d+)(?::[^>]*)?)?>/g; let m;
+  while((m=re.exec(text))){
+    const tag=m[1].toUpperCase(), len=m[2]?parseInt(m[2],10):null;
+    if(tag==='EOH'){cur={};continue;}
+    if(tag==='EOR'){if(Object.keys(cur).length)records.push(cur);cur={};continue;}
+    if(len!==null){cur[tag]=text.substr(re.lastIndex,len);re.lastIndex+=len;}
+  }
+  return records;
+}
+let last=null;
+function analyse(records){
+  const own=(document.getElementById('ownDxcc').value||'').trim();
+  const rows=records.filter(r=>r.CALL).map(r=>({
+    call:r.CALL.trim().toUpperCase(), date:(r.QSO_DATE||'').trim(), time:(r.TIME_ON||'').trim(),
+    dxcc:(r.DXCC||'').trim(), country:(r.COUNTRY||'').trim()
+  }));
+  const uniq=new Set(rows.map(r=>r.call));
+  const rank=new Set(rows.filter(r=>r.date).map(r=>r.call+'|'+r.date));
+  const entities=new Set(rows.map(r=>r.dxcc||r.country).filter(Boolean));
+  const foreign=new Set(rows.filter(r=>r.dxcc&&own&&r.dxcc!==own).map(r=>r.call));
+  const dates=rows.map(r=>r.date).filter(Boolean).sort();
+  return {rows,records:records.length,uniq:uniq.size,rank:rank.size,entities:entities.size,
+    foreign:foreign.size,hasDxcc:rows.some(r=>r.dxcc||r.country),
+    from:dates[0]||'-',to:dates[dates.length-1]||'-'};
+}
+function show(records){
+  const a=analyse(records); last=a;
+  const mile=(n,steps)=>{const hit=steps.filter(s=>n>=s);return hit.length?hit[hit.length-1]+'達成':steps[0]+'まであと'+(steps[0]-n);};
+  const stats=[
+    [a.records,'レコード数'],[a.uniq,'ユニーク局数（交信賞）<br>'+mile(a.uniq,[100,500,1000,1500,2000])],
+    [a.rank,'局×日付（年間ランキング）'],
+    [a.hasDxcc?a.entities:'—','DXエンティティ数'+(a.hasDxcc?'<br>'+mile(a.entities,[100,200,300]):'<br>判定材料なし')],
+    [a.hasDxcc?a.foreign:'—','海外ユニーク局数（DX①）'+(a.hasDxcc?'<br>'+mile(a.foreign,[100,500,1000]):'<br>判定材料なし')]
+  ];
+  document.getElementById('stats').innerHTML=stats.map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+  document.getElementById('detail').textContent=`期間 ${a.from} 〜 ${a.to}（UTC日付）。`+(a.hasDxcc?'':'このADIFにはDXCC/COUNTRYが無いため、DX部門は判定できません。コールサインのプリフィックスだけでは国を断定しない設計です。');
+  document.getElementById('tbl').innerHTML='<tr><th>CALL</th><th>DATE</th><th>TIME</th><th>DXCC</th><th>COUNTRY</th></tr>'+
+    a.rows.slice(0,100).map(r=>`<tr><td>${r.call}</td><td>${r.date}</td><td>${r.time}</td><td>${r.dxcc}</td><td>${r.country}</td></tr>`).join('');
+  document.getElementById('result').hidden=false;
+}
+const drop=document.getElementById('drop'),file=document.getElementById('file');
+drop.onclick=()=>file.click();
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};
+drop.ondragleave=()=>drop.classList.remove('over');
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');read(e.dataTransfer.files[0])};
+file.onchange=()=>read(file.files[0]);
+function read(f){if(!f)return;f.text().then(t=>show(parseADIF(t)))}
+document.getElementById('run').onclick=()=>show(parseADIF(document.getElementById('paste').value));
+document.getElementById('sample').onclick=()=>{
+  const s=`ADIF sample <EOH>\n<CALL:6>JR7RFF <QSO_DATE:8>20270101 <TIME_ON:6>123456 <DXCC:3>339 <COUNTRY:5>Japan <EOR>\n<CALL:6>JR7RFF <QSO_DATE:8>20270102 <TIME_ON:6>010203 <DXCC:3>339 <COUNTRY:5>Japan <EOR>\n<CALL:6>KD8JKK <QSO_DATE:8>20270102 <TIME_ON:6>020304 <DXCC:3>291 <COUNTRY:13>United States <EOR>\n<CALL:5>F1FIB <QSO_DATE:8>20270103 <TIME_ON:6>030405 <DXCC:3>227 <COUNTRY:6>France <EOR>`;
+  document.getElementById('paste').value=s;show(parseADIF(s));
+};
+document.getElementById('copy').onclick=async()=>{
+  if(!last)return;
+  const t=`QSO One Award 2027 ADIF集計\n期間: ${last.from}〜${last.to}\nユニーク局数: ${last.uniq}\n局×日付: ${last.rank}\nDXエンティティ: ${last.hasDxcc?last.entities:'判定材料なし'}\n海外ユニーク局: ${last.hasDxcc?last.foreign:'判定材料なし'}`;
+  await navigator.clipboard.writeText(t);alert('コピーしました');
+};
+document.getElementById('csv').onclick=()=>{
+  if(!last)return;
+  const csv='CALL,QSO_DATE,TIME_ON,DXCC,COUNTRY\n'+last.rows.map(r=>[r.call,r.date,r.time,r.dxcc,'"'+r.country.replace(/"/g,'""')+'"'].join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='award-adif.csv';a.click();
+};
+</script></body></html>
