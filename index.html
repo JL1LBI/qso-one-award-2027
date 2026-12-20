@@ -194,22 +194,23 @@ details.rules[open ] summary::after{content:" −"}
 <div class="beacon-head"><span class="beacon-word">Beacon ▾</span><span class="trial">2027年開始</span><a class="menu-pill" href="#rules"><i>☰</i> メニュー</a></div>
 <nav class="segmented" aria-label="ページ内ナビゲーション"><a class="on" href="#about">概要</a><a href="#milestones">節目</a><a href="#rules">規約</a></nav>
 <p class="active-label">今アクティブ</p>
-<div class="chips"><a class="chip" href="#counting">交信賞</a><a class="chip" href="#counting">受信賞 ・ 聴くだけOK</a><a class="chip" href="#milestones">年間ランキング</a></div>
+<div class="chips"><a class="chip" href="#counting">交信賞</a><a class="chip" href="#counting">受信賞 ・ 聴くだけOK</a><a class="chip" href="#milestones">年間ランキング</a><a class="chip" href="#counting">DX部門</a></div>
 <a class="scroll-cue" href="#about" aria-label="下へスクロール"><span>スクロール</span><span class="arrow">🔽</span></a>
 </header>
 <main>
 <section id="about">
 <h2>これは何？</h2>
 <p>QSO OneのBeaconルームで、一年間に交信した局数・受信した局数を数えて、節目ごとに賞状をお渡しするコミュニティ・アワードです。エントリー制・参加無料。聴くだけの参加も歓迎します。</p>
-<p class="note">※本アワードはQSO One公式プログラムではなく、有志による非公式のプロジェクトです。QSO Oneロゴは開発者の許可を得て使用しています。</p>
+<p class="note">※本アワードはQSO One公式プログラムではなく、有志による非公式のプロジェクトです。開発者のKD8JKK Frankさんも応援してくれています。QSO Oneロゴは開発者の許可を得て使用しています。</p>
 
 <div class="room-panel" aria-label="Beaconルーム風の部門紹介">
 <div class="room-top"><div><span class="room-name">QSO One Award 2027</span> <span class="onair">● オンエア</span><div class="room-count">2027年1月1日から一年間 ・ 全世界の局が対象</div></div><span class="star" aria-hidden="true">★</span></div>
 <div class="talk-status">🔇　まだ誰も申請していません ― 最初の節目を目指そう</div>
-<div class="room-list"><h3>部門 (3)</h3>
+<div class="room-list"><h3>部門 (4)</h3>
 <div class="room-row"><span class="person">交</span><div><b>交信賞</b><span>Beaconルームで交信した異なるコールサインを数える</span></div></div>
 <div class="room-row"><span class="person">受</span><div><b>受信賞</b><span>他局同士の交信を聴き、両局のコールサインを確認する ・ 聴くだけ参加OK</span></div></div>
 <div class="room-row"><span class="person">年</span><div><b>年間ランキング</b><span>交信部門・受信部門それぞれ、一年間の件数を競う</span></div></div>
+<div class="room-row"><span class="person">DX</span><div><b>DX部門</b><span>①自国以外のプリフィクス局との交信のみで100・500・1,000局 ②交信したエンティティ数（DXCCリスト）</span></div></div>
 </div>
 <div class="meters" aria-hidden="true">
 <div class="meter"><span>TX</span><i style="--w:72%"></i></div>
@@ -221,6 +222,7 @@ details.rules[open ] summary::after{content:" −"}
 <div class="card"><div class="icon">🎙️</div><h3>交信賞</h3><p>Beaconルームで交信した、異なるコールサインの局数を数えます。</p></div>
 <div class="card"><div class="icon">👂</div><h3>受信賞</h3><p>他の局同士の交信を聴いて、両局のコールサインを確認できた局数を数えます。聴くだけ参加OK。</p></div>
 <div class="card"><div class="icon">🏆</div><h3>年間ランキング</h3><p>交信・受信それぞれの年間ランキングも発表します。</p></div>
+<div class="card"><div class="icon">🌍</div><h3>DX部門</h3><p>①自分のプリフィクスが所属する国以外のプリフィクスの局との交信のみで100・500・1,000局。運用場所は問いません。②Beaconで交信したエンティティの数を数えます（DXCCと同じリスト）。DX部門は独立した部門で、①は交信賞には申請できません。</p></div>
 </div>
 </section>
 
@@ -247,6 +249,7 @@ details.rules[open ] summary::after{content:" −"}
 </table>
 <p>例えば受信賞では、A局とB局の交信を聴けば2局。次にA局とC局の交信を聴けば、新しく増えるのはC局だけで合計3局です。数えるのは「聴いた交信の回数」ではなく「初めて聴いたコールサインの数」です。</p>
 <p class="note">年間ランキングは節目とは別の数え方で、同じ局でも日（UTC）が違えば改めて数えられます。</p>
+<p>DX部門は独立した部門です。①は自分のプリフィクスが所属する国以外のプリフィクスの局との交信のみを数え（100・500・1,000局）、運用場所は問いません。①で数えた交信は交信賞には申請できません。なお交信賞では、自分と同じエンティティの局をカウントできます。②はBeaconで交信したエンティティの数を数え、区分はDXCCと同じリストを使用します。</p>
 </section>
 
 <section id="rules-overview">
@@ -256,6 +259,7 @@ details.rules[open ] summary::after{content:" −"}
 <li>対象：QSO One Beaconルームでの交信・受信</li>
 <li>エントリー制・参加無料。申請は自己申告に基づきます</li>
 <li>受信は、初めて聞いたコールサインのみを数えます（上表参照）</li>
+<li>DX部門（独立部門）：①自国以外のプリフィクス局との交信のみで100・500・1,000局（運用場所不問、交信賞には申請不可）②交信したエンティティ数（DXCCリスト）</li>
 <li>月ごとの中間発表あり。最終申請期限などの詳細は規約全文をご確認ください</li>
 <li>本アワードは非公式の有志プロジェクトです。運営は善意に基づいて行われ、主催者の判断により規約が改訂される場合があります</li>
 </ul>
@@ -283,7 +287,11 @@ Beacon room内での交信または受信が100局、500局、1,000局、1,500�
 （2）年間ランキング（交信部門・受信部門）
 年間を通じて交信数または受信数が多い局を、部門ごとに多い順に3局程度表彰し、賞状を発行します。交
 信部門と受信部門は別々に集計します。
-（3）交信・受信の定義
+（3）DX部門
+DX部門は、交信賞・受信賞および年間ランキングとは独立した部門です。
+① DX局数：自分のプリフィクスが所属する国以外のプリフィクスの局との交信のみを数え、100局、500局、1,000局に達した場合、それぞれの段階のDX部門賞を発行します。運用場所は問いません。世界中のどこからでも運用できます。①で数えた交信は、交信賞（局数部門）には申請できません。なお交信賞では、自分と同じエンティティの局をカウントできます。
+② DXエンティティ：Beaconで交信したエンティティの数を数えます。エンティティの区分はDXCCと同じリストを使用します。
+（4）交信・受信の定義
 有効な交信・受信は、QSO OneのBeacon各room内での交信または受信とします。
 交信とは、Beacon room内で自局と相手局が互いに相手のコールサインを確認し合った場合に成立します。
 受信とは、Beacon room内で他局同士の交信を聞き、両局のコールサインを確認した場合に成立し、両局を
@@ -311,20 +319,20 @@ CallSign　Jan　Feb　Mar　Apr　May　Jun　Jul　Aug　Sep　Oct　Nov　Dec
 年間ランキングでは、同じ局であっても、UTCの日付が異なれば別の交信または受信として数えます。同じ
 UTC日付の中では、同じ局を重複して数えることはできません。受信は、確認できた両局を各1局として数え
 ます。
+（3）DX部門
+DX部門①は100局、500局、1,000局に達した時点で、DX部門②は交信したエンティティ数を集計した時点で、交信賞と同様の様式のExcelファイルで申請してください。同じコールサインの局、同じエンティティは、対象期間中それぞれ1つとして数えます。申請は2028年1月31日まで受け付けます。
 8　留意事項
 申請はいずれもメールで jr7rff@gmail.com へ送付してください。
 メールの件名は「QSO One＋部門＋自局のコールサイン」としてください。受信部門では、自局のコー
 ルサインの末尾に「-W」を付けてください。（例：QSO One 交信賞 JL1LBI／QSO One 受信賞 JL1LBI-W
-／QSO One 年間ランキング交信部門 JL1LBI）
-交信数・受信数は各自でカウントしてください。
+／QSO One 年間ランキング交信部門 JL1LBI／QSO One DX部門 JL1LBI）
+交信数・受信数・DX部門の局数およびエンティティ数は各自でカウントしてください。
 年間ランキングは、申請する部門の件数（交信数または受信数）のみを報告してください。入賞した場
 合は、ログの提出を求めることがあります。
 
 8　留意事項（つづき）
-交信賞・受信賞と年間ランキングのいずれも、交信部門と受信部門の2部門があります。お一人で全部で
-4部門に申し込むことができます。
-Excelファイルは申請する部門ごとに別のものを作成してください。交信賞は交信の記録、受信賞は受信
-の記録です。
+交信賞・受信賞、年間ランキング（交信部門・受信部門）、DX部門（①DX局数・②DXエンティティ）があります。お一人で全部で6部門に申し込むことができます。
+Excelファイルは申請する部門ごとに別のものを作成してください。交信賞は交信の記録、受信賞は受信の記録、DX部門はDX交信の記録です。
 賞状に特記事項や発行ナンバーは記載しません。
 9　申請内容の確認・訂正
 申請内容に疑義がある場合、発行者は申請者に内容の確認や訂正、追加資料の提出を求めることができま
@@ -363,7 +371,11 @@ rooms reaches 100, 500, 1,000, 1,500, or 2,000.
 (2) Annual Ranking (QSO Category / SWL Category)
 Certificates will be issued to approximately the top three stations in each category with the highest
 number of contacts or receptions during the year. The QSO and SWL categories are counted separately.
-(3) Definitions of Contact and Reception
+(3) DX Division
+The DX Division is independent of the QSO Award, the SWL Award and the Annual Ranking.
+(i) DX Stations: Count only contacts with stations whose prefix belongs to a country other than the country of your own prefix. An award will be issued at each level when the count reaches 100, 500 or 1,000 stations. Your operating location does not matter; you may operate from anywhere in the world. Contacts counted under (i) may not be entered for the QSO Award (station-count division). For the QSO Award, stations in the same entity as your own may be counted.
+(ii) DX Entities: Count the number of entities you have worked on Beacon. Entities are defined by the same list as DXCC.
+(4) Definitions of Contact and Reception
 Valid contacts and receptions are those made within any of the QSO One Beacon rooms.
 A contact is established when your station and the other station have confirmed each other&#x27;s call signs in
 a Beacon room.
@@ -394,20 +406,20 @@ February). Late reports may be submitted together by the final deadline of 31 Ja
 In the Annual Ranking, the same station may be counted again on a different UTC date. The same station
 may not be counted more than once on the same UTC date. A reception counts as one station for each of
 the two stations confirmed.
+(3) DX Division
+Apply for DX Division (i) when you reach 100, 500 or 1,000 stations, and for DX Division (ii) with your total number of entities worked, using an Excel file in the same format as the QSO Award. The same call sign, and the same entity, each count only once during the qualifying period. Applications are accepted until 31 January 2028.
 8. Notes
 Send all applications by email to jr7rff@gmail.com.
 Use the subject line &quot;QSO One + [category] + [your call sign]&quot;. For the SWL categories, append &quot;-W&quot; to
 your call sign. (Examples: QSO One QSO Award JL1LBI / QSO One SWL Award JL1LBI-W / QSO One
-Annual Ranking QSO JL1LBI)
-Please count your own contacts and receptions.
+Annual Ranking QSO JL1LBI / QSO One DX Division JL1LBI)
+Please count your own contacts, receptions, and DX Division stations and entities.
 For the Annual Ranking, report only the count for the category you are entering (contacts or
 receptions). If you place in the ranking, you may be asked to submit your log.
 
 8. Notes (continued)
-Both the awards and the Annual Ranking have QSO and SWL categories. Each person may enter up
-to four categories in total.
-Please prepare a separate Excel file for each category. The QSO Award is based on contact records
-and the SWL Award on reception records.
+The categories are the QSO Award, the SWL Award, the Annual Ranking (QSO / SWL) and the DX Division ((i) DX Stations / (ii) DX Entities). Each person may enter up to six categories in total.
+Please prepare a separate Excel file for each category. The QSO Award is based on contact records, the SWL Award on reception records, and the DX Division on DX contact records.
 No special remarks or serial numbers will be shown on the certificates.
 9. Checking and Correcting Applications
 If there is any doubt about an application, the issuer may ask the applicant to confirm or correct the
@@ -444,7 +456,7 @@ These rules come into effect on 1 January 2027.</pre>
 
 <section class="en" id="english">
 <h2>English Summary</h2>
-<p>The QSO One Award 2027 is a community award organised by JR7RFF Kuma, running through 2027 from January 1. Count the unique callsigns you work in Beacon rooms (QSO division) — and, in a separate receiving division, the ones you hear. Certificates are issued at milestones of 100, 500, 1,000, 1,500 and 2,000 stations, with an annual ranking and monthly interim announcements. Entry-based and free; listening-only participation is welcome. This is an unofficial, volunteer-run project, not an official QSO One programme. The QSO One logo is used with the developer's permission.</p>
+<p>The QSO One Award 2027 is a community award organised by JR7RFF Kuma, running through 2027 from January 1. Count the unique callsigns you work in Beacon rooms (QSO division) — and, in a separate receiving division, the ones you hear. Certificates are issued at milestones of 100, 500, 1,000, 1,500 and 2,000 stations, with an annual ranking, monthly interim announcements, and an independent DX Division: (i) 100 / 500 / 1,000 stations worked whose prefix belongs to a country other than your own (operate from anywhere; these contacts may not be entered for the QSO Award), and (ii) the number of entities worked on Beacon, using the DXCC list. Entry-based and free; listening-only participation is welcome. This is an unofficial, volunteer-run project, not an official QSO One programme. Developer KD8JKK Frank is cheering this project on, and the QSO One logo is used with the developer's permission.</p>
 <p>Reached a milestone? Apply here.</p>
 <p><a class="tx-button" href="https://forms.gle/LobD1xmRMunDhkDq9"><span class="tx-main">APPLY</span><span class="tx-sub">Open the Application Form</span></a></p>
 <p class="note">Note: the application form is bilingual, Japanese / English.</p>
@@ -483,14 +495,15 @@ These rules come into effect on 1 January 2027.</pre>
     "交信賞":"QSO Award",
     "受信賞 ・ 聴くだけOK":"Receiving Award · Listening counts",
     "年間ランキング":"Annual Ranking",
+    "DX部門":"DX Division",
     "スクロール":"Scroll",
     "これは何？":"What is this?",
     "QSO OneのBeaconルームで、一年間に交信した局数・受信した局数を数えて、節目ごとに賞状をお渡しするコミュニティ・アワードです。エントリー制・参加無料。聴くだけの参加も歓迎します。":"A community award: count the stations you work and hear in QSO One Beacon rooms over one year, and receive a certificate at each milestone. Entry-based and free. Listening-only participation is welcome.",
-    "※本アワードはQSO One公式プログラムではなく、有志による非公式のプロジェクトです。QSO Oneロゴは開発者の許可を得て使用しています。":"Note: this award is not an official QSO One programme; it is an unofficial, volunteer-run project. The QSO One logo is used with the developer's permission.",
+    "※本アワードはQSO One公式プログラムではなく、有志による非公式のプロジェクトです。開発者のKD8JKK Frankさんも応援してくれています。QSO Oneロゴは開発者の許可を得て使用しています。":"Note: this award is not an official QSO One programme; it is an unofficial, volunteer-run project. Developer KD8JKK Frank is cheering it on, and the QSO One logo is used with the developer's permission.",
     "● オンエア":"● On air",
     "2027年1月1日から一年間 ・ 全世界の局が対象":"One year from January 1, 2027 · Open to stations worldwide",
     "🔇　まだ誰も申請していません ― 最初の節目を目指そう":"🔇　No applications yet ― be the first to reach a milestone",
-    "部門 (3)":"Divisions (3)",
+    "部門 (4)":"Divisions (4)",
     "交":"TX",
     "受":"RX",
     "年":"★",
@@ -502,6 +515,10 @@ These rules come into effect on 1 January 2027.</pre>
     "Beaconルームで交信した、異なるコールサインの局数を数えます。":"Count the number of unique callsigns you work in Beacon rooms.",
     "他の局同士の交信を聴いて、両局のコールサインを確認できた局数を数えます。聴くだけ参加OK。":"Listen to QSOs between other stations and count the callsigns you can confirm. Listening-only participation is welcome.",
     "交信・受信それぞれの年間ランキングも発表します。":"Annual rankings are announced for both the QSO and receiving divisions.",
+    "①自国以外のプリフィクス局との交信のみで100・500・1,000局 ②交信したエンティティ数（DXCCリスト）":"(i) 100 / 500 / 1,000 stations whose prefix is outside your own country (ii) Entities worked (DXCC list)",
+    "①自分のプリフィクスが所属する国以外のプリフィクスの局との交信のみで100・500・1,000局。運用場所は問いません。②Beaconで交信したエンティティの数を数えます（DXCCと同じリスト）。DX部門は独立した部門で、①は交信賞には申請できません。":"(i) Count only contacts with stations whose prefix belongs to a country other than your own: 100 / 500 / 1,000 stations, from anywhere in the world. (ii) Count the entities you work on Beacon (same list as DXCC). The DX Division is independent; contacts under (i) may not be entered for the QSO Award.",
+    "DX部門は独立した部門です。①は自分のプリフィクスが所属する国以外のプリフィクスの局との交信のみを数え（100・500・1,000局）、運用場所は問いません。①で数えた交信は交信賞には申請できません。なお交信賞では、自分と同じエンティティの局をカウントできます。②はBeaconで交信したエンティティの数を数え、区分はDXCCと同じリストを使用します。":"The DX Division is independent. (i) Count only contacts with stations whose prefix belongs to a country other than your own (100 / 500 / 1,000 stations), from anywhere in the world; these contacts may not be entered for the QSO Award, where stations in your own entity may be counted. (ii) Count the entities you work on Beacon, using the same list as DXCC.",
+    "DX部門（独立部門）：①自国以外のプリフィクス局との交信のみで100・500・1,000局（運用場所不問、交信賞には申請不可）②交信したエンティティ数（DXCCリスト）":"DX Division (independent): (i) 100 / 500 / 1,000 stations whose prefix is outside your own country (operate from anywhere; not enterable for the QSO Award) (ii) Entities worked (DXCC list)",
     "節目（マイルストーン）":"Milestones",
     "局":" stations",
     "節目に到達したら申請してください。賞状をお渡しします。進捗は月1回、中間発表を行います。":"When you reach a milestone, please apply and a certificate will be issued. Progress is announced monthly in interim reports.",
